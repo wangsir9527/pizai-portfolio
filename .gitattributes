@@ -1,0 +1,24 @@
+* text=auto eol=lf
+gradlew text eol=lf
+*.bat text eol=crlf
+# Keep the exact bytes of pinned models, licenses, fixtures, media and metadata.
+app/src/main/assets/** -text
+app/src/androidTest/assets/** -text
+app/src/main/res/** -text
+app/libs/** -text
+art/** -text
+assets/** -text
+*.png -text
+*.jpg -text
+*.webp -text
+*.gif -text
+*.ogg -text
+*.mp3 -text
+*.wav -text
+*.jar -text
+# Imported media metadata, source art and upstream license bytes are archival.
+# Keep their original whitespace; code remains subject to normal diff checks.
+assets/** -whitespace
+art/** -whitespace
+app/src/main/assets/voice/licenses/** -whitespace
+app/src/main/res/** whitespace=cr-at-eol

@@ -1,0 +1,54 @@
+# Build output, local Gradle state and worktrees
+**/build/
+.gradle/
+.kotlin/
+.worktrees/
+.superpowers/
+_reports/
+local.properties
+gradle.properties.local
+env.ps1
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.venv/
+
+# Credentials, signing material and device data
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.jks
+*.keystore
+keystore.properties
+secrets.*
+*.db
+*.db-*
+*.sqlite*
+*.hprof
+*.log
+device-backups/
+
+# Ship these through a private Release, not the source repository
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.zip
+*.tar
+*.tar.gz
+*.tar.bz2
+/releases/
+/tools/jev/report/
+
+# Required, checked-in build dependencies
+!gradle/wrapper/gradle-wrapper.jar
+!app/libs/*.aar

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- This Activity runs under the androidTest APK UID, not the target app UID. -->
+        <activity
+            android:name="com.jev.probe.pet.overlay.CrossUidTouchTargetActivity"
+            android:exported="true" />
+    </application>
+</manifest>

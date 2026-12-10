@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+    </queries>
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/play_icon"
+        android:roundIcon="@drawable/play_icon"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.JevProbe">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true" />
+        <activity android:name=".play.SleepActivity" android:exported="false" android:theme="@style/PlayTheme" />
+        <activity android:name=".play.ReplyActivity" android:exported="false" android:theme="@style/PlayTheme" />
+        <activity android:name=".play.PlayActivity" android:exported="true" android:theme="@style/PlayTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".VoiceChatActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".WakeWordActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".KnowledgeActivity"
+            android:exported="false" />
+
+        <service
+            android:name="${accessibilityServiceClass}"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="${accessibilityServiceConfig}" />
+        </service>
+
+        <service
+            android:name=".WakeWordService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <service
+            android:name=".capture.KeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keep the accessibility reader alive on aggressive OEM power management" />
+        </service>
+    </application>
+
+</manifest>

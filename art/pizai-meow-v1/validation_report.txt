@@ -1,0 +1,57 @@
+皮崽本地猫叫机械验收，2026-10-10
+实际听感、扬声器/耳机、OEM音频路由和设备生命周期全部未验。
+互动/主动声音默认关闭。greeting/affection/protest只是用途标识，不证明情绪听感符合要求。
+
+工具：D:/Tools/ffmpeg/bin/ffmpeg.exe、ffprobe.exe
+版本：N-124996-g3773831c21-20260613
+复现（仓库根）：./art/pizai-meow-v1/validate.ps1
+完整机械原日志：.superpowers/sdd/2026-10-09-pizai-local-meow/task-5-runtime/audio-mechanical.log（ignored）
+处理复现脚本：art/pizai-meow-v1/prepare-audio.ps1；本轮只检查，未重新裁剪/编码声音。
+
+许可原页面（本轮在线复核均标明Creative Commons 0）：
+https://freesound.org/people/steprock/sounds/845517/
+https://freesound.org/people/skymary/sounds/412017/
+许可：https://creativecommons.org/publicdomain/zero/1.0/
+source为公开HQ预览文件，并非登录后原上传下载；未访问私人API/认证。
+sources/845517-hq.mp3：https://cdn.freesound.org/previews/845/845517_789424-hq.mp3
+SHA256=83376130D41400AED17EE0A07CC4B1801EEFAF6FD1A092749733B7B2F3E7D97B
+MP3 / 48000 Hz / stereo；完整解码exit 0。
+sources/412017-hq.mp3：https://cdn.freesound.org/previews/412/412017_3652520-hq.mp3
+SHA256=F03862BBF71599E324B4091381ACB34915F38FB459F0A3AE62413BD05C6EE4B5
+MP3 / 44100 Hz / mono；完整解码exit 0。
+
+采用clip与app/src/main/res/raw逐文件SHA256相同：
+greeting / pet_meow_greeting.ogg
+SHA256=F143F1319AC81CF5B7BA06B6998355DF49ABC94048313F51695861D8C0244F6F
+source=845517-hq.mp3；start=0.16 end=0.54 gain=8dB fadeOutStart=0.368。
+affection / pet_meow_affection.ogg
+SHA256=550AA861D3F6BB35AA81715AD61A2F0509926059976380E5EFE50BAF85E9B73C
+source=412017-hq.mp3；start=0.27 end=1.28 gain=1.5dB fadeOutStart=0.998。
+protest / pet_meow_protest.ogg
+SHA256=2D4D1CB07737EA5C81982CD1D8548CF9C4C7D36EFFA900CB3B41066940281D40
+source=845517-hq.mp3；start=1.18 end=1.86 gain=12dB fadeOutStart=0.668。
+共同处理：atrim,asetpts=PTS-STARTPTS,volume,alimiter=limit=0.398:level=false,
+afade=t=in:d=0.006；淡出st依次为0.368/0.998/0.668、d=0.012；-ac 1 -ar 44100 -c:a libvorbis -q:a 5。
+未变速、未合成人声。两个steprock音段为源文件中不同裁剪段。
+
+ffprobe容器时长：greeting=0.380000s，affection=1.010000s，protest=0.680000s。
+3/3 Vorbis / 44100 Hz / mono；3/3 ffmpeg -xerror完整解码exit 0；3个hash互异。
+ffmpeg -af volumedetect,silencedetect=noise=-40dB:d=0.02 -f null - 实测：
+greeting：mean=-22.6dBFS peak=-9.3dBFS；无达到阈值的连续静默；16630解码样本。
+affection：mean=-24.7dBFS peak=-7.9dBFS；44541解码样本。
+静默[0,0.020907]、[0.877234,0.902177]、[0.921429,0.953810]、[0.969569,0.993061]s。
+protest：mean=-16.9dBFS peak=-8.3dBFS；无达到阈值的连续静默；30528解码样本。
+Vorbis端部解码样本与容器时长有差异（greeting约0.3771s、protest约0.6922s）；
+机械容器时长不是声线、尾部截断、自然度或舒适度的听感结论，端部表现需实际试听。
+
+Evidence：ffprobe格式/容器时长、ffmpeg解码/峰值/静默、Get-FileHash源/clip/runtime。
+Finding：真实合法来源候选及采用文件机械对应成立；不能据此声称已试听或软萌自然通过。
+Path：保留合法源与处理参数→核对runtime/APK→现场授权后逐条试听和系统状态验收。
+
+本轮候选APK：apk/pizai-local-meow/JevAssistant-1.3-natural-motion-meow.apk
+SHA256=2C9C75543CFF5D2996BD1C6B2EF58ECD1E4EB90F958BC816DF820FE6396273EB
+bytes=40335438；复制自本轮fresh app/build/outputs/apk/debug/app-debug.apk，hash相同。
+APK内res/raw/pet_meow_{greeting,affection,protest}.ogg逐文件SHA与以上clip/runtime一致。
+完全相同OGG bytes保证采用音频内容对应；对匹配clip实际完整解码，不因资源存在推断播放成功。
+完整APK核验：.superpowers/sdd/2026-10-09-pizai-local-meow/task-5-runtime/apk-inspection.log。
+72 PNG本轮检查：同目录png-validation.log、png-vs-b.log；72/72 bytes与decoded RGBA字段与B证据匹配。

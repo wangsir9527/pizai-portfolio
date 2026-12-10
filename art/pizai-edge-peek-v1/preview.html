@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>皮崽扒边素材复查</title>
+<link rel="icon" href="data:,">
+<style>
+  body { margin:32px; font:15px system-ui; color:#263849; background:#eef3f6 }
+  button { padding:8px 16px; margin-right:8px }
+  section { display:flex; gap:24px; flex-wrap:wrap; margin-top:24px }
+  figure { margin:0 } figcaption { margin-bottom:8px }
+  .screen { width:240px; height:100px; overflow:hidden; position:relative; background:#fff }
+  .dark { background:#18212b }
+  .screen img { position:absolute; top:18px; width:64px; height:64px }
+  .left { left:-24px } .right { right:-24px }
+  .zoom { width:320px; height:160px }
+  .zoom img { width:128px; height:128px; top:16px }
+  .zoom .left { left:-48px } .zoom .right { right:-48px }
+</style>
+<h1>扒边睁眼 / 闭眼复查</h1>
+<p>直接使用 Android 运行资源。64px 窗口，屏内可见40px；下排为2倍放大。浏览器预览不代替手机验收。</p>
+<button data-mode="open">固定睁眼</button><button data-mode="closed">固定闭眼</button><button data-mode="loop">8秒 + 120ms眨眼</button>
+<p id="status" aria-live="polite"></p>
+<section>
+  <figure><figcaption>64px / 浅底</figcaption><div class="screen"><img class="left" data-side="left" alt="左扒边"><img class="right" data-side="right" alt="右扒边"></div></figure>
+  <figure><figcaption>64px / 深底</figcaption><div class="screen dark"><img class="left" data-side="left" alt="左扒边"><img class="right" data-side="right" alt="右扒边"></div></figure>
+</section>
+<section>
+  <figure><figcaption>2倍 / 浅底</figcaption><div class="screen zoom"><img class="left" data-side="left" alt="左扒边"><img class="right" data-side="right" alt="右扒边"></div></figure>
+  <figure><figcaption>2倍 / 深底</figcaption><div class="screen dark zoom"><img class="left" data-side="left" alt="左扒边"><img class="right" data-side="right" alt="右扒边"></div></figure>
+</section>
+<script>
+  let timer;
+  const resource = '../../app/src/main/res/drawable-nodpi/';
+  // Preload before the first loop so a disk read cannot masquerade as a blank blink frame.
+  for (const side of ['left','right']) for (const eye of ['open','closed']) {
+    const preload = new Image(); preload.src = `${resource}pet_dock_${side}_${eye}.png`;
+  }
+  function show(eye) {
+    document.querySelectorAll('img[data-side]').forEach(img => img.src = `${resource}pet_dock_${img.dataset.side}_${eye}.png`);
+    document.querySelector('#status').textContent = eye === 'open' ? '睁眼' : '闭眼';
+  }
+  function loop() {
+    show('open');
+    timer = setTimeout(() => { show('closed'); timer = setTimeout(loop,120); },8000);
+  }
+  document.querySelectorAll('button').forEach(button => button.onclick = () => {
+    clearTimeout(timer);
+    button.dataset.mode === 'loop' ? loop() : show(button.dataset.mode);
+  });
+  loop();
+</script>
+</html>

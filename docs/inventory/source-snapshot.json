@@ -1,0 +1,11 @@
+{
+  "source": "jev-chat-jarvis/.worktrees/pizai-v1",
+  "branch": "feature/pizai-v1",
+  "head": "ec6458bff48335fd05fddb40e65b0b23055c707e",
+  "includes_uncommitted_changes": true,
+  "date": "2026-11-26",
+  "source_status_sha256": "4900f1ccb94e7d79a30ef8170a3f31285f9094a0e8c5a7df7bfe0c15eeacae64",
+  "imported_files": 1408,
+  "duplicate_view_images": 72,
+  "exported_bytes": 423394738
+}

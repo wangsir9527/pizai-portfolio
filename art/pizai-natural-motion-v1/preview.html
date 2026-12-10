@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>皮崽自然动作 · 工程预览</title>
+<style>
+body{font:15px system-ui;margin:24px;background:#f1f5f8;color:#253342}h1{font-size:22px}h2{font-size:17px;margin-top:28px}.row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.card{background:white;padding:16px;border-radius:16px}.checker{background:repeating-conic-gradient(#edf0f4 0% 25%,white 0% 50%) 0/16px 16px;position:relative;border:1px solid #d9e0e8}.checker:after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:1px solid #ed859a}canvas{display:block}small{color:#627181}.stage{width:440px;height:88px;position:relative;background:#eef3e9;border-radius:14px;overflow:hidden}.stage canvas{position:absolute;bottom:12px}.film{display:flex;gap:8px}.dark{background:#253342}.label{margin:9px 0 0;text-align:center}
+</style>
+<h1>皮崽自然动作工程预览</h1>
+<p>真实独立步态帧，150ms/帧。固定旧 SpriteEnvelope(52,8,461,480)，粉线是脚底，不逐帧裁剪。</p>
+<h2>64px 实际窗口 · 循环与位移</h2>
+<div class="row">
+ <div class="card"><div class="checker"><canvas id="left64" width="64" height="64"></canvas></div><div class="label">向左</div></div>
+ <div class="card"><div class="checker dark"><canvas id="right64" width="64" height="64"></canvas></div><div class="label">向右</div></div>
+ <div class="stage"><canvas id="moving" width="64" height="64"></canvas></div>
+</div>
+<h2>128px 放大审核 · 四相腿部位置</h2>
+<div id="films" class="row"></div>
+<h2>方向站姿、闭眼与摆尾</h2>
+<div id="poses" class="row"></div>
+<h2>64px 动作时序与扒边返回</h2>
+<p>工程模拟：选择动作可循环观察或逐帧暂停；有限动作重复仅为审核。扒边以独立抓边图和完整身体交叉淡入，非手机截图。</p>
+<div class="row"><select id="action"></select><button id="resume">循环</button><button id="step">下一帧</button><div class="checker"><canvas id="action64" width="64" height="64"></canvas></div><small id="actionStatus"></small></div>
+<div class="row" id="dockPreview"></div>
+<p id="status">资源加载中</p>
+<script>
+const names=['walk_left_01','walk_left_02','walk_left_03','walk_left_04','walk_right_01','walk_right_02','walk_right_03','walk_right_04','stand_left','stand_right','idle_closed','idle_tail'];
+const frames={};let paused=false,phase=0;const oldNames=['pet_emotion_idle',...['left','right'].flatMap(s=>['open','closed'].map(e=>`pet_dock_${s}_${e}`))];
+const actions={STAND:[["pet_emotion_idle",2500]],TURN_LEFT:[["pet_emotion_idle",120],["pet_ambient_stand_left",120]],TURN_RIGHT:[["pet_emotion_idle",120],["pet_ambient_stand_right",120]],WALK_LEFT:names.slice(0,4).map(n=>[`pet_ambient_${n}`,150]),WALK_RIGHT:names.slice(4,8).map(n=>[`pet_ambient_${n}`,150]),BLINK:[["pet_emotion_idle",120],["pet_ambient_idle_closed",120],["pet_emotion_idle",120]],TAIL:[["pet_emotion_idle",120],["pet_ambient_idle_tail",240],["pet_emotion_idle",120]]};
+let actionPaused=false,actionPhase=0,actionStart=0;window.previewState=()=>({ready:Object.keys(frames).filter(n=>n.startsWith('pet_')).length===17,loaded:Object.keys(frames).filter(n=>n.startsWith('pet_')).length,phase,paused,action:document.querySelector('#action').value,actionPhase,actionPaused});
+window.setPreviewPhase=i=>{paused=true;phase=i%4;drawLoops(phase)};
+window.setActionPhase=i=>{actionPaused=true;actionPhase=i%actions[document.querySelector('#action').value].length;drawAction(0)};
+function draw(canvas,img){const s=Math.min(canvas.width/409,canvas.height/472),x=(canvas.width-409*s)/2-52*s,y=canvas.height-480*s;const c=canvas.getContext('2d');c.clearRect(0,0,canvas.width,canvas.height);c.drawImage(img,x,y,512*s,512*s)}
+function drawLoops(i){draw(document.querySelector('#left64'),frames[names[i]]);draw(document.querySelector('#right64'),frames[names[4+i]])}
+function card(name,size){const box=document.createElement('div');box.className='card';const checker=document.createElement('div');checker.className='checker';const c=document.createElement('canvas');c.width=c.height=size;checker.append(c);box.append(checker);const label=document.createElement('small');label.textContent=name;box.append(label);draw(c,frames[name]);return box}
+function drawAction(t){const name=document.querySelector('#action').value,spec=actions[name],total=spec.reduce((s,f)=>s+f[1],0);if(!actionPaused){let rest=(t-actionStart)%total;actionPhase=0;while(rest>=spec[actionPhase][1]){rest-=spec[actionPhase++][1]}}draw(document.querySelector('#action64'),frames[spec[actionPhase][0]]);document.querySelector('#actionStatus').textContent=`${name} · ${actionPhase+1}/${spec.length} · ${spec[actionPhase][1]}ms`;if(name==='STAND'&&!actionPaused){const c=document.querySelector('#action64'),ctx=c.getContext('2d'),sy=1+.006*(1-Math.cos((t-actionStart)%4000/4000*2*Math.PI));ctx.clearRect(0,0,64,64);ctx.save();ctx.translate(32,64);ctx.scale(1,sy);ctx.translate(-32,-64);draw(c,frames.pet_emotion_idle);ctx.restore()}}
+const dockCanvases={};function drawDock(side,t){const c=dockCanvases[side],ctx=c.getContext('2d'),p=t%12000;let amount,name;if(p<240){amount=1-p/240;name='pet_emotion_idle'}else if(p<480){amount=0;name=p<360?'pet_emotion_idle':`pet_ambient_stand_${side}`}else if(p<2480){amount=0;name=`pet_ambient_walk_${side}_0${1+Math.floor((p-480)/150)%4}`}else if(p<10480){amount=0;name=`pet_ambient_stand_${side}`}else{amount=Math.min(1,(p-10480)/240);name=`pet_ambient_stand_${side}`}ctx.clearRect(0,0,64,64);ctx.globalAlpha=1-amount;draw(c,frames[name]);ctx.globalAlpha=amount;ctx.drawImage(frames[`pet_dock_${side}_open`],0,0,64,64);ctx.globalAlpha=1}
+Promise.all([...names.map(n=>`pet_ambient_${n}`),...oldNames].map(name=>new Promise((ok,fail)=>{const img=new Image();img.onload=()=>{frames[name]=img;if(name.startsWith('pet_ambient_'))frames[name.slice(12)]=img;ok()};img.onerror=fail;img.src=name.startsWith('pet_ambient_')?`frames/${name}.png`:`../../app/src/main/res/drawable-nodpi/${name}.png`}))).then(()=>{
+ for(let dir=0;dir<2;dir++){const film=document.createElement('div');film.className='film';for(let i=0;i<4;i++)film.append(card(names[dir*4+i],128));document.querySelector('#films').append(film)}
+ for(const name of names.slice(8))document.querySelector('#poses').append(card(name,128));
+ for(const name of Object.keys(actions)){const option=document.createElement('option');option.value=option.textContent=name;document.querySelector('#action').append(option)}
+ for(const side of ['left','right']){const box=document.createElement('div');box.className='card checker';const c=document.createElement('canvas');c.width=c.height=64;box.append(c);box.append(document.createTextNode(`${side} 扒边→转身→步态→站定→返回`));document.querySelector('#dockPreview').append(box);dockCanvases[side]=c}
+ document.querySelector('#action').onchange=()=>{actionPaused=false;actionPhase=0;actionStart=performance.now()};document.querySelector('#resume').onclick=()=>{actionPaused=false;actionStart=performance.now()};document.querySelector('#step').onclick=()=>window.setActionPhase(actionPhase+1);
+ document.querySelector('#status').textContent='12/12 ambient + 5/5 旧 idle/dock PNG 已加载。显示工程归一版本，非设备验收。';
+ const start=performance.now();actionStart=start;function tick(t){const elapsed=Math.max(0,t-start);if(!paused){phase=Math.floor(elapsed/150)%4;drawLoops(phase)}const p=(elapsed%6400)/6400,goRight=p<.5,x=goRight?20+p*2*310:330-(p-.5)*2*310;const moving=document.querySelector('#moving');moving.style.left=x+'px';draw(moving,frames[names[(goRight?4:0)+phase]]);drawAction(t);for(const side of ['left','right'])drawDock(side,elapsed);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+});
+</script>
+</html>

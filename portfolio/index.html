@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>皮崽 Pizai</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#fff; --ink:#1a1d21; --muted:#5f6672;
+    --line:#e4e7ec; --accent:#2b6cb0; --accent-soft:#edf4fb;
+    --warn:#8a5a00; --warn-soft:#fff7e6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:48px 24px 80px}
+  header{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-bottom:36px}
+  .hero{flex:1;min-width:260px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 10px;letter-spacing:-.02em}
+  .sub{font-size:16px;color:var(--muted);margin:0 0 18px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{background:var(--accent-soft);color:var(--accent);border-radius:4px;
+    padding:4px 10px;font-size:12px;font-weight:600}
+  .badge.plain{background:#eef0f3;color:var(--muted)}
+  img.portrait{width:160px;height:160px;object-fit:contain;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;padding:8px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:24px 26px;margin-bottom:18px}
+  h2{font-size:19px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  h3{font-size:15px;margin:18px 0 8px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 12px;padding-left:22px}
+  li{margin-bottom:7px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .task{border:1px solid var(--line);border-radius:8px;padding:16px;background:#fcfcfd}
+  .task .no{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+  .task .title{font-weight:650;margin:4px 0 6px}
+  .task .desc{font-size:13px;color:var(--muted);margin:0}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 0}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px}
+  code{background:#f1f3f6;padding:1px 5px;border-radius:3px;font-size:13px}
+  pre{background:#f1f3f6;border-radius:6px;padding:12px 14px;overflow-x:auto;font-size:13px;margin:0 0 12px}
+  .note{background:var(--warn-soft);border-left:3px solid #d99b2b;color:var(--warn);
+    padding:12px 14px;border-radius:0 6px 6px 0;font-size:14px;margin-top:14px}
+  .stats{display:flex;gap:12px;flex-wrap:wrap}
+  .stat{flex:1;min-width:120px;background:#fafbfc;border:1px solid var(--line);
+    border-radius:8px;padding:14px}
+  .stat b{display:block;font-size:24px;line-height:1.2}
+  .stat span{font-size:12px;color:var(--muted)}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}
+  @media(max-width:600px){.wrap{padding:28px 16px 60px}h1{font-size:24px}section{padding:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="hero">
+    <h1>皮崽 Pizai</h1>
+    <p class="sub">一只贱萌的 2D 白猫电子宠物：能逗、能帮你回一句、能陪你睡前呼吸。Android Personal APP 方向，带轻游戏互动。</p>
+    <div class="badges">
+      <span class="badge">Personal APP</span>
+      <span class="badge">Kotlin + View</span>
+      <span class="badge">电子宠物</span>
+      <span class="badge plain">开发中 · 未正式发行</span>
+    </div>
+  </div>
+  <img class="portrait" src="01-challenge/assets/play-source-sheet.png" alt="皮崽角色母图">
+</header>
+
+<section>
+  <h2>能玩什么</h2>
+  <p>摸头、戳肚子、抓包偷鱼三招，动作带反转——偷鱼被抓之后装无辜。贴一句话让它帮你回，用户自己编辑、复制和发送。睡前有三分钟呼吸光圈，配合吸气和呼气提示。</p>
+  <p>App 里还有一套完整的<b>悬浮聊天辅助</b>：读取微信、QQ、飞书、X 的聊天，判断对方意图和该不该马上回，起草 3 条候选，在悬浮窗里展示，一键填入输入框。填入之后不发送，发送始终由用户自己点。</p>
+  <p>玩宠物本身不需要配模型、不需要无障碍和麦克风。聊天辅助是选项，不是门槛。</p>
+</section>
+
+<section>
+  <h2>仓库内容</h2>
+  <div class="grid">
+    <div class="task"><div class="no">任务 1</div><div class="title"><a href="01-challenge/README.md">创作题目与素材包</a></div><p class="desc">一道可复现的新题、完整 Prompt、角色母图与动作音源。</p></div>
+    <div class="task"><div class="no">任务 2</div><div class="title"><a href="02-rubric/README.md">作品评分标准</a></div><p class="desc">六项维度、检查方式、通过线和常见扣分点。</p></div>
+    <div class="task"><div class="no">任务 3</div><div class="title"><a href="03-evaluation/README.md">模型效果评测</a></div><p class="desc">基于真实产物的回溯评测，含三处典型偏差和修正方式。</p></div>
+    <div class="task"><div class="no">任务 4</div><div class="title"><a href="04-interview/README.md">调研与访谈</a></div><p class="desc">创作背景、AI 协作过程、踩过的坑和工程判断。</p></div>
+    <div class="task"><div class="no">源码</div><div class="title"><a href="../app/src/main/java/com/jev/probe/">完整工程</a></div><p class="desc">369 个 Kotlin 文件、51209 行，含全部单元测试，可直接构建。</p></div>
+    <div class="task"><div class="no">全貌</div><div class="title"><a href="FEATURES.md">完整功能地图</a></div><p class="desc">全部功能归属、聊天辅助链路、目录映射。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>验证</h2>
+  <div class="stats">
+    <div class="stat"><b>1151</b><span>单元测试通过</span></div>
+    <div class="stat"><b>155</b><span>测试类</span></div>
+    <div class="stat"><b>0</b><span>Lint 错误</span></div>
+    <div class="stat"><b>32</b><span>Lint 警告</span></div>
+  </div>
+  <p style="margin-top:14px">2026-11-26 执行 <code>:app:testDebugUnitTest :app:lintDebug :app:assembleDebug</code> 的结果，构建成功。这是当时的记录，不代表本轮重跑。原始字段见 <a href="evidence/verification-summary.md">验证记录摘要</a>。</p>
+  <div class="note">边界：模型连通测试曾返回 HTTP 401，真机交互、语音识别和 OEM 后台行为未完成验收。这些在评测报告里照实写了，不写成"已通过"。</div>
+</section>
+
+<section>
+  <h2>技术</h2>
+  <p>Kotlin + View，单 <code>:app</code> 模块，minSdk 30 / targetSdk 35。Jev 负责决策判断，采集、悬浮、候选生成、存储和界面为自研实现。完整功能分布见 <a href="FEATURES.md">功能地图</a>。</p>
+  <p>构建需要 JDK 17、Android SDK Platform 35 和 Gradle Wrapper 8.9：</p>
+  <pre>./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug</pre>
+</section>
+
+<section>
+  <h2>隐私与许可</h2>
+  <p>仓库不含密钥、签名私钥、手机业务数据、聊天截图或备份。第三方语音依赖的使用限制沿用其自身声明，不把整个组合标成 MIT。素材包里的角色图、动作帧和猫叫音只用于这道创作题的演示，不授权再分发。</p>
+</section>
+
+<footer>皮崽 Pizai · 2026-12-10</footer>
+</div>
+</body>
+</html>

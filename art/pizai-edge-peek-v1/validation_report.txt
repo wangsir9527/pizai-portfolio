@@ -1,0 +1,40 @@
+Pizai edge-peek asset validation
+Date: 2026-10-09
+Scope: four docking frames only; original 56 runtime PNGs are unchanged.
+Location: app/src/main/res/drawable-nodpi/
+Normalization: System.Drawing HighQualityBicubic, transparent 512x512 Format32bppArgb canvas.
+Fixed scale: 448/1200. Translation y=32-37*scale; left x=192-245*scale; right x=320-1083*scale.
+No repainting, alpha threshold erasure, or per-frame fitting. Reviewed masters retained with their original SHA-256.
+
+Each of the four files exists, decodes, has PNG bit depth 8 and color type 6 (RGBA).
+Each is 512x512; all four corner alpha values are 0; contains fully transparent pixels.
+Bounds below are inclusive and include ALL nonzero-alpha pixels, not only the visible subject.
+Vertical safety check: top>=24; bottom-exclusive<=488. PASS 4/4.
+
+pet_dock_left_open.png
+  Bytes: 132670; transparent pixels: 203808; alpha>0 bounds: (176,56)..(506,453)
+  alpha>16 subject bounds: (178,56)..(441,427)
+  SHA256: 2885D42999D3F8600C2837A1025D0928B4C77547459E56DE1F5A250B5705E7F7
+pet_dock_left_closed.png
+  Bytes: 131362; transparent pixels: 203195; alpha>0 bounds: (158,56)..(442,430)
+  alpha>16 subject bounds: (177,56)..(442,429)
+  SHA256: 275F10C42925592A80259536462A88FC832E2F7FF56D4B31468F673D2696964E
+pet_dock_right_open.png
+  Bytes: 132299; transparent pixels: 203735; alpha>0 bounds: (68,52)..(337,453)
+  alpha>16 subject bounds: (68,52)..(337,428)
+  SHA256: 08A4C9CD9FFA50DB0728FEC7666DE7A46DCEF8DAB507C95CB7A2B70CB2914EE1
+pet_dock_right_closed.png
+  Bytes: 129120; transparent pixels: 203500; alpha>0 bounds: (68,51)..(355,458)
+  alpha>16 subject bounds: (68,52)..(337,429)
+  SHA256: 6BDC47C21D0043E4A46813EC0B37FC5CC2E633BDA21D939AE0D8A92B6D8B01A7
+
+Visual review: each normalized image inspected independently; 64px/40px edge crop and 2x view checked on light/dark backgrounds.
+No obvious whole-subject movement during blink at preview size; source frames are NOT pixel-identical outside the eyes.
+Browser rendered-cycle sampling: open 0ms, closed 8013ms, open 8137ms; all images loaded at paint checkpoints.
+Android timing and lifecycle verification: see docs/pizai-edge-peek-acceptance.md and AndroidPetDockTest.
+Final six-variant JVM gate: 4920 tests; 0 failures/errors/skipped. Debug native docking tests: 10/10.
+APK archive: four PNG entries present, each SHA256 matches source exactly. Normalizer re-run hashes unchanged.
+Lint Debug: 20 existing warnings, 0 errors. Debug APK and AndroidTest Kotlin compilation succeeded.
+Update 2026-10-09 20:44: user-authorized USB replacement completed with adb install -r.
+Installed base.apk SHA256 matches candidate; MainActivity launch Status: ok. No uninstall or data clearing.
+OEM crop / touch / blink appearance: awaiting user's device confirmation, not yet visually verified.
